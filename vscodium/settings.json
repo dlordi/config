@@ -7,7 +7,7 @@
   // "editor.lineNumbers": "relative",
   "editor.renderWhitespace": "all",
   "editor.fontSize": 14,
-  "editor.fontFamily": "'JetBrainsMonoNL NFM', 'Cascadia Code', 'Source Code Pro', Consolas, 'Courier New', monospace",
+  "editor.fontFamily": "'JetBrainsMonoNL NFM', 'Cascadia Code', 'Source Code Pro', 'ZedMono NFM', Consolas, 'Courier New', monospace",
   "editor.rulers": [80, 120],
   "editor.insertSpaces": false,
   "editor.mouseWheelZoom": true,
@@ -27,7 +27,7 @@
   "editor.accessibilitySupport": "off",
   "editor.stickyScroll.enabled": true,
   "editor.overtypeCursorStyle": "underline",
-  "explorer.openEditors.visible": 0,
+  "explorer.openEditors.visible": 1,
   // "editor.wordSeparators": "`~!@#$%^&*()-=+[{]}\\|;:'\",.<>/?_",
   "files.associations": {
     "*.html": "html",
@@ -48,6 +48,10 @@
   "git.confirmSync": false,
   "git.autofetch": true,
   "terminal.integrated.profiles.windows": {
+    "Cmder": {
+      "path": "${env:windir}\\System32\\cmd.exe",
+      "args": ["/k", "${env:CMDER_ROOT}\\vendor\\bin\\vscode_init.cmd"],
+    },
     "PowerShell": {
       "source": "PowerShell",
       "icon": "terminal-powershell",
@@ -59,10 +63,6 @@
       ],
       "args": [],
       "icon": "terminal-cmd",
-    },
-    "Cmder": {
-      "path": "${env:windir}\\System32\\cmd.exe",
-      "args": ["/k", "${env:CMDER_ROOT}\\vendor\\bin\\vscode_init.cmd"],
     },
     "Windows Terminal": {
       "path": "${env:LOCALAPPDATA}\\Microsoft\\WindowsApps\\wt.exe",
@@ -77,7 +77,7 @@
   "terminal.integrated.smoothScrolling": true,
   "terminal.integrated.enableMultiLinePasteWarning": "never",
   "terminal.integrated.copyOnSelection": true,
-  "typescript.updateImportsOnFileMove.enabled": "always",
+  "js/ts.updateImportsOnFileMove.enabled": "always",
   "workbench.startupEditor": "newUntitledFile",
   "workbench.editor.enablePreview": false,
   "workbench.settings.openDefaultSettings": true,
@@ -101,8 +101,11 @@
     // "statusBar.background": "#000000"
   },
   "python.languageServer": "Pylance",
-  "python.analysis.typeCheckingMode": "basic",
-  "flake8.args": ["--max-line-length=120"],
+  "python.analysis.typeCheckingMode": "strict",
+  // "python.linting.enabled": true,
+  // "python.linting.flake8Enabled": true,
+  // "flake8.args": ["--max-line-length=120"],
+  // "black-formatter.args": ["--line-length=120"],
   "ruff.configuration": "C:/Users/Domenico/.config/ruff.toml",
   "vsicons.dontShowNewVersionMessage": true,
   "[html]": {
@@ -137,8 +140,46 @@
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
   },
+  "[dart]": {
+    // Automatically format code on save and during typing of certain characters
+    // (like `;` and `}`).
+    "editor.formatOnSave": true,
+    "editor.formatOnType": true,
+
+    // Draw a guide line at 80 characters, where Dart's formatting will wrap code.
+    "editor.rulers": [80],
+
+    // Disables built-in highlighting of words that match your selection. Without
+    // this, all instances of the selected text will be highlighted, interfering
+    // with Dart's ability to highlight only exact references to the selected variable.
+    "editor.selectionHighlight": false,
+
+    // By default, VS Code prevents code completion from popping open when in
+    // "snippet mode" (editing placeholders in inserted code). Setting this option
+    // to `false` stops that and allows completion to open as normal, as if you
+    // weren't in a snippet placeholder.
+    "editor.suggest.snippetsPreventQuickSuggestions": false,
+
+    // By default, VS Code will pre-select the most recently used item from code
+    // completion. This is usually not the most relevant item.
+    //
+    // "first" will always select top item
+    // "recentlyUsedByPrefix" will filter the recently used items based on the
+    //     text immediately preceding where completion was invoked.
+    "editor.suggestSelection": "first",
+
+    // Allows pressing <TAB> to complete snippets such as `for` even when the
+    // completion list is not visible.
+    "editor.tabCompletion": "onlySnippets",
+
+    // By default, VS Code will populate code completion with words found in the
+    // current file when a language service does not provide its own completions.
+    // This results in code completion suggesting words when editing comments and
+    // strings. This setting will prevent that.
+    "editor.wordBasedSuggestions": "off",
+  },
+  // "dart.flutterSdkPath": "C:\\bin\\flutter",
   "zenMode.hideLineNumbers": false,
-  "zenMode.centerLayout": false,
   "gitlens.currentLine.enabled": false,
   "gitlens.codeLens.authors.enabled": false,
   "gitlens.codeLens.recentChange.enabled": false,
@@ -159,16 +200,82 @@
   "prettier.semi": true,
   "prettier.singleQuote": true,
   "prettier.trailingComma": "all",
-  "diffEditor.maxComputationTime": 0,
+  "notebook.cellToolbarLocation": {
+    "default": "right",
+    "jupyter-notebook": "right",
+  },
   "liveServer.settings.donotShowInfoMsg": true,
-  "chat.commandCenter.enabled": false,
-  "update.showReleaseNotes": false,
-  "go.toolsManagement.autoUpdate": true,
-  "powershell.codeFormatting.preset": "OTBS",
-  "powershell.codeFormatting.newLineAfterCloseBrace": false,
-  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "zig.path": "zig",
+  "zig.zls.enabled": "on",
+  // "cmake.showOptionsMovedNotification": false,
+  "cmake.pinnedCommands": [
+    "workbench.action.tasks.configureTaskRunner",
+    "workbench.action.tasks.runTask",
+  ],
+  // "extensions.experimental.affinity": {
+  //   "asvetliakov.vscode-neovim": 1
+  //   "vscodevim.vim": 1
+  // },
+  // "vscode-neovim.neovimClean": true,
+  // "vscode-neovim.afterInitConfig": [
+  //   "lan en-US",
+  //   "set clipboard=unnamedplus",
+  //   "startinsert"
+  // ],
+  // "vscode-neovim.ctrlKeysForInsertMode": [],
+  // "vscode-neovim.ctrlKeysForNormalMode": [],
+  // "vscode-neovim.compositeKeys": {
+  //   "jk": {
+  //     "command": "vscode-neovim.escape"
+  //   },
+  //   "kj": {
+  //     "command": "vscode-neovim.send",
+  //     "args": ["<C-o>"]
+  //   }
+  // },
+  // "vim.disableExtension": false,
+  // "vim.easymotion": true,
+  // "vim.startInInsertMode": true,
+  // "vim.useCtrlKeys": false,
+  // "vim.mouseSelectionGoesIntoVisualMode": false,
+  // "vim.insertModeKeyBindingsNonRecursive": [
+  //   {
+  //     "before": ["<Esc>"],
+  //     "after": []
+  //   },
+  //   {
+  //     "before": ["j", "k"],
+  //     "after": ["<Esc>"]
+  //   },
+  //   {
+  //     "before": ["k", "j"],
+  //     "after": ["<C-o>"]
+  //   }
+  // ],
+  // "vim.cursorStylePerMode.visual": "block",
+  // "vim.cursorStylePerMode.visualline": "block",
+  // "vim.cursorStylePerMode.visualblock": "block",
+  // "vim.smartRelativeLine": true,
+  // "vim.useSystemClipboard": true,
+  // "vim.leader": " ",
   "workbench.editorAssociations": {
     "{hexdiff}:/**/*.*": "hexEditor.hexedit",
     "*.pdf": "latex-workshop-pdf-hook",
   },
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "powershell.codeFormatting.newLineAfterCloseBrace": false,
+  "powershell.codeFormatting.preset": "OTBS",
+  "security.allowedUNCHosts": ["wsl.localhost"],
+  "go.toolsManagement.autoUpdate": true,
+  "rust-analyzer.inlayHints.parameterHints.enable": false,
+  "rust-analyzer.inlayHints.typeHints.enable": false,
+  "json.schemaDownload.enable": true,
+  "json.schemas": [
+    {
+      "fileMatch": ["settings.json"],
+      "url": "https://aka.ms/winget-settings.schema.json",
+    },
+  ],
+  "dev.containers.executeInWSL": true,
+  "chat.titleBar.openInAgentsWindow.enabled": false,
 }
