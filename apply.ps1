@@ -464,6 +464,7 @@ function Invoke-vscodium {
     if (-not (Test-Path $home_dir)) { New-Item -ItemType Directory -Path $home_dir -Force | Out-Null }
     Invoke-Symlink -target "$PATH_TO_THIS_REPO\vscodium\settings.json" -symlink "$home_dir\settings.json"
     Invoke-Symlink -target "$PATH_TO_THIS_REPO\vscodium\keybindings.json" -symlink "$home_dir\keybindings.json"
+    Invoke-Symlink -target "$PATH_TO_THIS_REPO\vscodium\snippets" -symlink "$home_dir\snippets"
 
     Write-Host 'done'
 }
