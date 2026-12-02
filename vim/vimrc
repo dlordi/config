@@ -22,7 +22,7 @@ imap jk <Esc>
 vmap <Tab> >gv
 vmap <S-Tab> <gv
 
-" command aliases to fix typos...
+" command aliases to fix common typos...
 command! Qa :qa
 command! Q :q
 command! Wqa :wqa
@@ -42,16 +42,23 @@ vmap J :m '>+1<CR>gv=gv
 
 " move to next buffer
 nnoremap <Tab> :bnext<CR>
+nnoremap <C-PageDown> :bnext<CR>
+inoremap <C-PageDown> <C-o>:bnext<CR>
 " move to previous buffer
 nnoremap <S-Tab> :bprevious<CR>
+nnoremap <C-PageUp> :bprevious<CR>
+inoremap <C-PageUp> <C-o>:bprevious<CR>
 " show buffers, prompt for next one to move into
 nnoremap <Leader><Leader> :ls<CR>:b<Space>
+" TODO: map C-Space to C-p (autocomplete previous)
 
-" use ripgrep (especially useful in Windows) if available
+" use ripgrep (especially useful on Windows) if available
 if executable("rg")
 	set grepprg=rg\ --vimgrep\ --smart-case\ --hidden
 	set grepformat=%f:%l:%c:%m
 endif
+
+nnoremap U <C-r> " uppercase U is redo
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " appearance                                                                                                           "
@@ -105,3 +112,7 @@ set hlsearch " highlight search
 " following option has been disabled to avoid weird behaviour (vim starting in REPLACE mode) on Windows Terminal+WSL
 " nnoremap <esc> :noh<CR><Left><Esc> " escape key turns off search highlight
 nnoremap <C-l> :<C-u>nohlsearch<CR><C-l> " clear search highlight on screen redraw
+
+" reduce tab width but keep using a real tab
+set shiftwidth=4
+set tabstop=4
