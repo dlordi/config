@@ -430,6 +430,14 @@ function Invoke-sublime_merge {
     Write-Host 'done'
 }
 
+function Invoke-superfile {
+    Write-Host -NoNewline "$(Get-Timestamp)   - superfile... "
+
+    Invoke-Symlink -target "$PATH_TO_THIS_REPO\superfile\config.toml" -symlink "$env:LOCALAPPDATA\superfile\config.toml"
+
+    Write-Host 'done'
+}
+
 function Invoke-tabby {
     Write-Host -NoNewline "$(Get-Timestamp)   - tabby... "
 
@@ -593,6 +601,7 @@ if ([string]::IsNullOrEmpty($arg)) {
     Invoke-pwsh
     Invoke-ruff
     Invoke-sublime_merge
+    Invoke-superfile
     Invoke-tabby
     Invoke-vim
     Invoke-vscodium
