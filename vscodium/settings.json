@@ -98,7 +98,7 @@
     "editorStickyScroll.background": "#51515c",
     "editorStickyScrollHover.background": "#51515c",
     // "terminal.background": "#000000",
-    // "statusBar.background": "#000000"
+    // "statusBar.background": "#000000",
   },
   "python.languageServer": "Pylance",
   "python.analysis.typeCheckingMode": "strict",
@@ -178,8 +178,17 @@
     // strings. This setting will prevent that.
     "editor.wordBasedSuggestions": "off",
   },
+  "[c]": {
+      "editor.defaultFormatter": "ms-vscode.cpptools"
+  },
+  "[cpp]": {
+      "editor.defaultFormatter": "ms-vscode.cpptools"
+  },
+  "C_Cpp.formatting": "clangFormat",
+  "C_Cpp.clang_format_style": "file",
   // "dart.flutterSdkPath": "C:\\bin\\flutter",
   "zenMode.hideLineNumbers": false,
+  "zenMode.centerLayout": false,
   "gitlens.currentLine.enabled": false,
   "gitlens.codeLens.authors.enabled": false,
   "gitlens.codeLens.recentChange.enabled": false,
@@ -261,6 +270,7 @@
   "workbench.editorAssociations": {
     "{hexdiff}:/**/*.*": "hexEditor.hexedit",
     "*.pdf": "latex-workshop-pdf-hook",
+    "*.ipynb": "jupyter-notebook",
   },
   "workbench.secondarySideBar.defaultVisibility": "hidden",
   "powershell.codeFormatting.newLineAfterCloseBrace": false,
