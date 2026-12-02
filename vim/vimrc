@@ -17,6 +17,8 @@ set mouse=a " enable mouse in all modes
 
 " 'jk' leave INSERT mode, enter NORMAL mode
 imap jk <Esc>
+" 'kj' leave INSERT mode, enter NORMAL mode for one command only
+imap kj <C-o>
 
 " use Tab and Shift-Tab to indent/unindent in VISUAL mode
 vmap <Tab> >gv

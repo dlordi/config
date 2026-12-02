@@ -147,7 +147,7 @@ vim.keymap.set('n', 'U', '<C-r>', { desc = 'redo', noremap = true })
 -- navigation
 vim.keymap.set({ 'i', 'n' }, '<C-PageDown>', '<Cmd>:bnext<CR>', { desc = 'move to next buffer' })
 vim.keymap.set({ 'i', 'n' }, '<C-PageUp>', '<Cmd>:bprevious<CR>', { desc = 'move to previous buffer' })
-vim.keymap.set('n', '<Leader><Leader>', ':ls<CR>:b<Space>', { desc = 'show buffers and prompt to change current one' })
+vim.keymap.set('n', '<Leader><Leader>', ':ls<CR>:b<Space>', { desc = 'show buffers, prompt for next one to move into' })
 for _, lhs in pairs({ '<C-d>', '<PageDown>' }) do
   vim.keymap.set('n', lhs, '<C-d>zz', { desc = 'scroll page down and center current line on screen', noremap = true })
 end
@@ -165,7 +165,7 @@ if vim.g.neovide then
   vim.keymap.set({ 'i', 'n', 'v' }, '<C-s>', '<Cmd>:w<CR>', { desc = 'save current buffer', noremap = true })
 end
 
--- command aliases to fix typos...
+-- command aliases to fix common typos...
 vim.cmd.command({ 'Qa :qa', bang = true }) -- vim.cmd('command! Qa :qa')
 vim.cmd.command({ 'Q :q', bang = true }) -- vim.cmd('command! Q :q')
 vim.cmd.command({ 'Wqa :wqa', bang = true }) -- vim.cmd('command! Wqa :wqa')
