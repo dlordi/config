@@ -109,6 +109,7 @@ $packages = @(
     @{ id = 'BurntSushi.ripgrep.MSVC' },
     @{ id = 'yorukot.superfile' },
     @{ id = 'ajeetdsouza.zoxide' },
+    @{ id = 'sharkdp.fd' },
     @{ id = 'sxyazi.yazi' }
 )
 
