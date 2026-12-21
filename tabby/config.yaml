@@ -224,6 +224,12 @@ terminal:
   warnOnMultilinePaste: false
   customColorSchemes: []
   profile: local:cmder
+  cursor: beam
+  rightClick: paste
+  fontWeightBold: 600
+  fallbackFont: Consolas
+  bellFlashFrame: true
+  font: JetBrainsMonoNL NFM
 ssh: {}
 clickableLinks: {}
 accessibility: {}
