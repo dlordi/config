@@ -6,6 +6,17 @@
   "editor.multiCursorModifier": "ctrlCmd",
   "editor.accessibilitySupport": "off",
   "editor.stickyScroll.enabled": true,
+  "files.exclude": {
+    "**/.git": true,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/CVS": true,
+    "**/.DS_Store": true,
+    "**/*.pyc": {
+      "when": "$(basename).py",
+    },
+    "**/__pycache__": true,
+  },
   "git.enableSmartCommit": true,
   "git.useEditorAsCommitInput": false,
   "git.confirmSync": false,
@@ -15,16 +26,54 @@
       "path": "${env:windir}\\System32\\cmd.exe",
       "args": ["/k", "${env:CMDER_ROOT}\\vendor\\bin\\vscode_init.cmd"],
     },
+    "Windows Terminal": {
+      "path": "${env:LOCALAPPDATA}\\Microsoft\\WindowsApps\\wt.exe",
+    },
   },
   "terminal.integrated.defaultProfile.windows": "Cmder",
   "terminal.integrated.smoothScrolling": true,
   "terminal.integrated.enableMultiLinePasteWarning": "never",
   "terminal.integrated.copyOnSelection": true,
   "workbench.startupEditor": "newUntitledFile",
+  "workbench.settings.openDefaultSettings": true,
+  "workbench.settings.useSplitJSON": true,
   "workbench.settings.editor": "json",
   "workbench.tree.enableStickyScroll": true,
   "python.analysis.typeCheckingMode": "strict",
   "zenMode.hideLineNumbers": false,
-  "zenMode.centerLayout": false,
+  "vim.disableExtension": false,
+  "vim.easymotion": true,
+  "vim.startInInsertMode": true,
+  "vim.useCtrlKeys": false,
+  "vim.mouseSelectionGoesIntoVisualMode": false,
+  "vim.insertModeKeyBindingsNonRecursive": [
+    {
+      "before": ["<Esc>"],
+      "after": []
+    },
+    {
+      "before": ["j", "k"],
+      "after": ["<Esc>"]
+    },
+    {
+      "before": ["k", "j"],
+      "after": ["<C-o>"]
+    }
+  ],
+  "vim.cursorStylePerMode.visual": "block",
+  "vim.cursorStylePerMode.visualline": "block",
+  "vim.cursorStylePerMode.visualblock": "block",
+  "vim.smartRelativeLine": true,
+  "vim.useSystemClipboard": true,
+  "vim.leader": " ",
+  "powershell.codeFormatting.newLineAfterCloseBrace": false,
   "powershell.codeFormatting.preset": "OTBS",
+  "security.allowedUNCHosts": ["wsl.localhost"],
+  "json.schemaDownload.enable": true,
+  "json.schemas": [
+    {
+      "fileMatch": ["settings.json"],
+      "url": "https://aka.ms/winget-settings.schema.json",
+    },
+  ],
 }

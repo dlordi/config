@@ -1,0 +1,45 @@
+{
+  "editor": {
+    "size": 13,
+    "italicComments": false,
+    "rulers": [
+      120
+    ],
+    "startupView": "newFile",
+    "openFolderInNewWindow": true,
+    "minimap": false,
+    "smoothCaretMovement": "off",
+    "renderWhitespace": "all",
+    "fullTabNames": true,
+    "tabBarNavigation": false,
+    "newFileOnDoubleClick": true
+  },
+  "ui": {
+    "animations": false
+  },
+  "telemetry": {
+    "enabled": false
+  },
+  "terminal": {
+    "enabled": false
+  },
+  "vim": {
+    "enabled": false,
+    "findBar": true
+  },
+  "git": {
+    "enabled": false
+  },
+  "remote": {
+    "enabled": false
+  },
+  "keyboard": {
+    "keymap": "vscode"
+  },
+  "plugins": {
+    "enabled": false
+  },
+  "theme": "dark",
+  "darkTheme": "veil-night",
+  "language": "en-US"
+}

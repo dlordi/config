@@ -3,6 +3,14 @@
 # NOTE: PATH_TO_THIS_REPO does not end with a slash (the directory separator)!
 PATH_TO_THIS_REPO=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
 
+# SOURCE="${BASH_SOURCE[0]}"
+# while [ -L "$SOURCE" ]; do
+#   DIR="$(cd -P "$(dirname "$SOURCE")" >/dev/null 2>&1 && pwd)"
+#   SOURCE="$(readlink "$SOURCE")"
+#   [[ $SOURCE != /* ]] && SOURCE="$DIR/$SOURCE"
+# done
+# PATH_TO_THIS_REPO="$(cd -P "$(dirname "$SOURCE")" >/dev/null 2>&1 && pwd)"
+
 echo "`date +%H:%M:%S` applying default configurations..."
 
 # alacritty
