@@ -1,6 +1,6 @@
 [general]
 import = [
-  # Windows-specific settings
+  # Windows-only settings
   "~\\AppData\\Roaming\\alacritty\\windows.toml",
 ]
 
