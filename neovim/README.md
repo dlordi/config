@@ -10,7 +10,8 @@
 
   - on Linux/MacOS, the configuration directory is `$HOME/.config/nvim`
     ```sh
-    ln -s $PATH_TO_THIS_REPO/neovim $HOME/.config/nvim
+    mkdir -p "$HOME/.config/nvim"
+    ln -s "$PATH_TO_THIS_REPO/neovim" "$HOME/.config/nvim"
     ```
 
 - the easiest way to use `treesitter` plugin is to install the zig compiler

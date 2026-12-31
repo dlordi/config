@@ -12,7 +12,8 @@
 
   - on Linux/MacOS, the configuration directory is `$HOME/.config/helix`
     ```sh
-    ln -s $PATH_TO_THIS_REPO/helix $HOME/.config/helix
+    mkdir -p "$HOME/.config/helix"
+    ln -s "$PATH_TO_THIS_REPO/helix" "$HOME/.config/helix"
     ```
 
 ### add python support

@@ -14,5 +14,6 @@
 
   - on Linux/MacOS, the configuration directory is `$HOME/.config/yazi`
     ```sh
-    ln -s $PATH_TO_THIS_REPO/yazi $HOME/.config/yazi
+    mkdir -p "$HOME/.config/yazi"
+    ln -s "$PATH_TO_THIS_REPO/yazi" "$HOME/.config/yazi"
     ```
