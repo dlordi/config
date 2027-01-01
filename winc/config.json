@@ -21,17 +21,17 @@
     "enabled": false
   },
   "terminal": {
-    "enabled": false
+    "enabled": true
   },
   "vim": {
     "enabled": false,
     "findBar": true
   },
   "git": {
-    "enabled": false
+    "enabled": true
   },
   "remote": {
-    "enabled": false
+    "enabled": true
   },
   "keyboard": {
     "keymap": "vscode"
